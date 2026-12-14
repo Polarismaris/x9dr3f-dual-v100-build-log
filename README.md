@@ -8,6 +8,7 @@
 1. [01 - 硬件点亮、串口装机、换板排障与水冷温控标定](./01-hardware-bringup-and-cooling.md)
 2. [02 - 双 V100 PCIe 拆分定位、无 U 盘刷 BIOS 失败记录与 BIOS 3.4 锁死 S5 复盘](./02-dual-v100-bifurcation-and-bios-flash.md)
 3. [03 - CH341B 3.3V 改造、双 V100 点亮压测、三卡直通与本地大模型实测](./03-ch341a-recovery-dual-v100-and-llm.md)
+4. [04 - 本地 Strata 大模型实测：多档量化、512K 视觉、工具调用与上下文压缩](./04-strata-local-llm-benchmarks.md)
 
 ---
 
