@@ -1,7 +1,7 @@
 # Supermicro X9DR3-F + Dual E5-2696 v2 + Dual Tesla V100-SXM2 水冷 AI 服务器装机与排障记录
 
-> 纯事实技术实录，按实际排障顺序完整记录现象、根因、操作与实测结果（已更新至三卡上线与本地大模型 200K–256K 实测阶段）。  
-> English summary: Headless bring-up, IPMI SOL installation, CH341B 3.3V mod & SPI recovery, Supermicro X9DR3-F BIOS `3.4` dual-V100 NVLink (`290.53 GB/s`, `206.91 TFLOPS` FP16), RTX 2060M 12GB KVM/VFIO passthrough, Commander PRO cooling calibration, and 128 GB Strata local LLM 200K–256K benchmarks (`Qwen4 UD-Q4_K_M` at `112 tok/s`).
+> 纯事实技术实录，按实际排障顺序完整记录现象、根因、操作与实测结果（已更新至三卡上线与本地大模型 512K + 视觉常驻实测阶段）。  
+> English summary: Headless bring-up, IPMI SOL installation, CH341B 3.3V mod & SPI recovery, Supermicro X9DR3-F BIOS `3.4` dual-V100 NVLink (`290.53 GB/s`, `206.91 TFLOPS` FP16), RTX 2060M 12GB KVM/VFIO passthrough, Commander PRO cooling calibration, and 128 GB Strata local LLM 512K + BF16 Vision benchmarks (`Qwen4 UD-Q4_K_M` at `120 tok/s`).
 
 ## 目录
 
@@ -25,7 +25,7 @@
 | **数据盘** | 2 TB M.2 NVMe（`SSSTC CA6-8D2048-Q11`） | PCIe 转接卡接入 `CPU2_SLOT5`（Gen3 ×4），挂载 `/data`；配每日 SMART 增量监控 |
 | **电源** | 长城 1250W 全模组（巨龙 GW-EPS1250DA） | 双 CPU 8pin；双卡 ~585W + 双 U 满载期间 12V 最低 `12.084V` |
 | **散热与机箱** | CPU + 双 V100 串联水冷 + 双 360 冷排 + Commander PRO | 2020 欧标铝型材卧式机箱（530×495×210 mm）；`x9-fanctl.service` 联合控速，12038 永久上限 50%，双卡满载核心/HBM 仅 **48°C** |
-| **系统与服务** | Ubuntu Server 24.04.5 LTS（内核 `6.8.0-155`） | 全程无显示器运维（SSH + IPMI SOL + Tailscale）；双 V100 运行 Strata（`Qwen4 UD-Q4_K_M` 200K `112.4 tok/s`），全服务原生 systemd 7×24 运行 |
+| **系统与服务** | Ubuntu Server 24.04.5 LTS（内核 `6.8.0-155`） | 全程无显示器运维（SSH + IPMI SOL + Tailscale）；双 V100 常驻 Strata `Qwen4 UD-Q4_K_M`（**512K 上下文 + BF16 视觉**，`112–120 tok/s`），全服务原生 systemd 7×24 运行 |
 
 ![C17 铝型材水冷机箱外观](./images/01-c17-rack-render.png)
 
